@@ -1,6 +1,18 @@
 import { useEffect, useState } from "react";
 import { Routes, Route, Link, useNavigate, useLocation } from "react-router";
-import { ChevronDown, Moon, Sun, Menu, X } from "lucide-react";
+import {
+  ChevronDown,
+  Moon,
+  Sun,
+  Menu,
+  X,
+  BookOpen,
+  Compass,
+  Building2,
+  Image,
+  Phone,
+  ArrowRight,
+} from "lucide-react";
 import Profile from "./pages/Profile";
 import Alur from "./pages/Alur";
 import "./App.css";
@@ -14,12 +26,20 @@ export default function App() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  // Otomatis tutup dropdown/menu & scroll ke atas setiap pindah halaman
+  // Otomatis tutup dropdown/drawer & scroll ke atas saat pindah halaman
   useEffect(() => {
     setOpenDropdown(false);
     setMobileMenu(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [location.pathname]);
+
+  // Kunci scroll body saat side drawer mobile terbuka
+  useEffect(() => {
+    document.body.style.overflow = mobileMenu ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileMenu]);
 
   // Update jam setiap detik
   useEffect(() => {
@@ -46,7 +66,6 @@ export default function App() {
     <div className={isDark ? "page dark" : "page"}>
       {/* ================= NAVBAR ================= */}
       <header className="navbar">
-        {/* Klik Logo untuk kembali ke Beranda (/) */}
         <Link to="/" title="Kembali ke Beranda" className="brand-link">
           <img
             src="/images/logo-kizuku.png"
@@ -78,16 +97,12 @@ export default function App() {
                 <Link to="/Profile" className="dropdown-item">
                   Profil LPK
                 </Link>
-                <Link to="/Testimoni" className="dropdown-item">
-                  Testimoni
-                </Link>
                 <Link to="/galeri" className="dropdown-item">
                   Galeri Kegiatan
                 </Link>
                 <Link to="/kontak" className="dropdown-item">
                   Informasi &amp; Kontak
                 </Link>
-                
               </div>
             )}
           </div>
@@ -115,35 +130,123 @@ export default function App() {
 
           <button
             type="button"
-            onClick={() => setMobileMenu(!mobileMenu)}
-            aria-label="Toggle menu"
+            onClick={() => setMobileMenu(true)}
+            aria-label="Buka menu"
             className="btn-mobile-menu"
           >
-            {mobileMenu ? <X size={16} /> : <Menu size={16} />}
+            <Menu size={16} />
+          </button>
+        </div>
+      </header>
+
+      {/* ================= SIDE DRAWER MOBILE BERANIMASI ================= */}
+      <div
+        className={`mobile-backdrop ${mobileMenu ? "open" : ""}`}
+        onClick={() => setMobileMenu(false)}
+        aria-hidden="true"
+      />
+
+      <aside
+        className={`mobile-drawer ${mobileMenu ? "open" : ""}`}
+        aria-label="Menu Mobile"
+      >
+        {/* Header Drawer: Logo Kizuku (klik untuk ke Beranda) + Tombol Close */}
+        <div className="mobile-drawer-header">
+          <Link
+            to="/"
+            onClick={() => setMobileMenu(false)}
+            className="mobile-drawer-brand"
+          >
+            <img
+              src="/images/logo-kizuku.png"
+              alt="Kizuku International Academy"
+              className="mobile-drawer-logo"
+            />
+          </Link>
+
+          <button
+            type="button"
+            onClick={() => setMobileMenu(false)}
+            aria-label="Tutup menu"
+            className="btn-circle"
+          >
+            <X size={16} />
           </button>
         </div>
 
-        {/* Dropdown Mobile */}
-        {mobileMenu && (
-          <div className="mobile-menu">
-            <Link to="/program">Program</Link>
-            <Link to="/alur">Alur Pendaftaran</Link>
-            <Link to="/Profile">Profil LPK</Link>
-            <a
-              href="https://wa.me/6281234567890"
-              target="_blank"
-              rel="noreferrer"
-              className="mobile-menu-cta"
-            >
-              Konsultasi WhatsApp →
-            </a>
-          </div>
-        )}
-      </header>
+        {/* Daftar Menu dengan Animasi Masuk Bertahap */}
+        <nav className="mobile-drawer-nav">
+          <Link
+            to="/program"
+            className={`mobile-drawer-link ${
+              location.pathname === "/program" ? "active" : ""
+            }`}
+          >
+            <BookOpen size={17} />
+            <span>Program</span>
+          </Link>
+
+          <Link
+            to="/alur"
+            className={`mobile-drawer-link ${
+              location.pathname === "/alur" ? "active" : ""
+            }`}
+          >
+            <Compass size={17} />
+            <span>Alur Pendaftaran</span>
+          </Link>
+
+          <Link
+            to="/Profile"
+            className={`mobile-drawer-link ${
+              location.pathname === "/Profile" ? "active" : ""
+            }`}
+          >
+            <Building2 size={17} />
+            <span>Profil LPK</span>
+          </Link>
+
+          <Link
+            to="/galeri"
+            className={`mobile-drawer-link ${
+              location.pathname === "/galeri" ? "active" : ""
+            }`}
+          >
+            <Image size={17} />
+            <span>Galeri Kegiatan</span>
+          </Link>
+
+          <Link
+            to="/kontak"
+            className={`mobile-drawer-link ${
+              location.pathname === "/kontak" ? "active" : ""
+            }`}
+          >
+            <Phone size={17} />
+            <span>Informasi &amp; Kontak</span>
+          </Link>
+        </nav>
+
+        {/* Footer Drawer: Tombol CTA WhatsApp */}
+        <div className="mobile-drawer-footer">
+          <a
+            href="https://wa.me/6281234567890"
+            target="_blank"
+            rel="noreferrer"
+            className="mobile-drawer-cta"
+          >
+            <span>Konsultasi WhatsApp</span>
+            <ArrowRight size={16} />
+          </a>
+
+          <p className="mobile-drawer-copy">
+            © {now.getFullYear()} KIZUKU INTERNATIONAL ACADEMY
+          </p>
+        </div>
+      </aside>
 
       {/* ================= ROUTING HALAMAN ================= */}
       <Routes>
-        {/* Halaman Utama (/) */}
         <Route
           path="/"
           element={
@@ -174,16 +277,13 @@ export default function App() {
           }
         />
 
-        {/* Halaman Profile (/Profile) */}
         <Route
           path="/Profile"
           element={<Profile onBackHome={() => navigate("/")} />}
         />
 
-        {/* Halaman Alur Pendaftaran (/alur) */}
         <Route path="/alur" element={<Alur />} />
 
-        {/* Halaman sementara untuk menu lain yang belum dibuat */}
         <Route
           path="*"
           element={
