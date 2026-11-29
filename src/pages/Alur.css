@@ -1,0 +1,561 @@
+/* ================= WRAPPER & AMBIENT GLOW ================= */
+.alur-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 28px 0 72px;
+}
+
+.alur-glow {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.55;
+  animation: floatGlow 10s ease-in-out infinite alternate;
+}
+
+.alur-glow--blue {
+  top: 40px;
+  left: -80px;
+  width: 320px;
+  height: 320px;
+  background: rgba(14, 165, 233, 0.16);
+}
+
+.alur-glow--pink {
+  bottom: 120px;
+  right: -80px;
+  width: 340px;
+  height: 340px;
+  background: rgba(244, 63, 94, 0.13);
+  animation-delay: -5s;
+}
+
+.page.dark .alur-glow--blue {
+  background: rgba(56, 189, 248, 0.16);
+}
+
+.page.dark .alur-glow--pink {
+  background: rgba(244, 63, 94, 0.13);
+}
+
+/* ================= HEADER HALAMAN ================= */
+.alur-header {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 28px;
+  animation: fadeUpEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.alur-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background-color: rgba(224, 242, 254, 0.85);
+  border: 1px solid #bae6fd;
+  color: #0369a1;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+}
+
+.page.dark .alur-pill {
+  background-color: rgba(14, 165, 233, 0.15);
+  border-color: rgba(56, 189, 248, 0.3);
+  color: #38bdf8;
+}
+
+.alur-title {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 14px 0 12px;
+  letter-spacing: -0.025em;
+}
+
+.alur-title .highlight {
+  background: linear-gradient(90deg, #0284c7, #38bdf8, #fb7185);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.alur-subtitle {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.75;
+  opacity: 0.75;
+}
+
+/* ================= FILTER TAHAP ================= */
+.alur-filters {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 40px;
+  animation: fadeUpEnter 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.alur-filter-btn {
+  padding: 9px 18px;
+  border-radius: 9999px;
+  border: 1px solid var(--border-color);
+  background-color: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(8px);
+  color: inherit;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.25s ease,
+    border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.page.dark .alur-filter-btn {
+  background-color: rgba(23, 23, 23, 0.7);
+}
+
+.alur-filter-btn:hover {
+  transform: translateY(-2px);
+  background-color: var(--hover-bg);
+}
+
+.alur-filter-btn.active {
+  background: linear-gradient(135deg, #0284c7, #0369a1);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(2, 132, 199, 0.28);
+}
+
+.page.dark .alur-filter-btn.active {
+  background: linear-gradient(135deg, #38bdf8, #0284c7);
+  color: #082f49;
+  box-shadow: 0 8px 20px rgba(56, 189, 248, 0.25);
+}
+
+/* ================= TIMELINE & GARIS PROGRESS ================= */
+.alur-timeline {
+  position: relative;
+  z-index: 1;
+  padding: 8px 0;
+}
+
+.alur-spine {
+  position: absolute;
+  top: 28px;
+  bottom: 28px;
+  left: 23px;
+  width: 3px;
+  border-radius: 9999px;
+  background-color: var(--border-color);
+  overflow: hidden;
+  z-index: 1;
+}
+
+.alur-spine-progress {
+  width: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #0284c7 0%, #38bdf8 55%, #fb7185 100%);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+}
+
+/* ================= ITEM & NODE ANGKA ================= */
+.alur-item {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.alur-item:last-child {
+  margin-bottom: 0;
+}
+
+/* Status default: belum tersentuh garis (abu-abu rapi menunggu garis) */
+.alur-marker {
+  position: relative;
+  z-index: 3;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  border: 2px solid var(--border-color);
+  background-color: var(--bg-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: #94a3b8;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s ease, background 0.3s ease, box-shadow 0.35s ease,
+    color 0.3s ease;
+}
+
+.page.dark .alur-marker {
+  color: #525252;
+}
+
+/* Saat garis scroll menyentuh angka -> node menyala biru! */
+.alur-item.is-visible .alur-marker {
+  transform: scale(1.08);
+  background: linear-gradient(135deg, #0284c7, #38bdf8);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 0 22px rgba(14, 165, 233, 0.42);
+}
+
+.page.dark .alur-item.is-visible .alur-marker {
+  color: #082f49;
+  box-shadow: 0 0 24px rgba(56, 189, 248, 0.45);
+}
+
+.alur-item--final.is-visible .alur-marker::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  border: 2px solid rgba(56, 189, 248, 0.55);
+  animation: pulseRing 2.2s ease-out infinite;
+}
+
+/* ================= KARTU MUNCUL DARI KIRI / KANAN ================= */
+.alur-card {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  overflow: hidden;
+  border-radius: 22px;
+  padding: 24px 22px;
+  border: 1px solid var(--border-color);
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+
+  /* Tersembunyi sampai garis menyentuh angkanya */
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.alur-item--left .alur-card {
+  transform: translateX(-48px) scale(0.96);
+}
+
+.alur-item--right .alur-card {
+  transform: translateX(48px) scale(0.96);
+}
+
+.alur-item.is-visible .alur-card {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0) scale(1);
+}
+
+.page.dark .alur-card {
+  background-color: rgba(23, 23, 23, 0.82);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.alur-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #0284c7, #38bdf8, #fb7185);
+  opacity: 0;
+  transform: scaleX(0.35);
+  transform-origin: left;
+  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.alur-item.is-visible .alur-card:hover {
+  transform: translateY(-5px);
+  border-color: #7dd3fc;
+  box-shadow: 0 18px 40px rgba(2, 132, 199, 0.11);
+}
+
+.page.dark .alur-item.is-visible .alur-card:hover {
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+}
+
+.alur-card:hover::before {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.alur-watermark {
+  position: absolute;
+  right: 18px;
+  bottom: 8px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 64px;
+  font-weight: 800;
+  line-height: 1;
+  opacity: 0.035;
+  pointer-events: none;
+  user-select: none;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.alur-card:hover .alur-watermark {
+  opacity: 0.08;
+  transform: translateY(-4px);
+}
+
+.alur-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.alur-phase-tag {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  background-color: #f0f9ff;
+  color: #0369a1;
+  border: 1px solid #e0f2fe;
+}
+
+.page.dark .alur-phase-tag {
+  background-color: rgba(14, 165, 233, 0.14);
+  border-color: rgba(56, 189, 248, 0.22);
+  color: #38bdf8;
+}
+
+.alur-card-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+  color: #0284c7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.35s ease, color 0.35s ease;
+}
+
+.page.dark .alur-card-icon {
+  background: rgba(14, 165, 233, 0.16);
+  color: #38bdf8;
+}
+
+.alur-card:hover .alur-card-icon {
+  transform: scale(1.1) rotate(-6deg);
+  background: linear-gradient(135deg, #0284c7, #38bdf8);
+  color: #ffffff;
+}
+
+.page.dark .alur-card:hover .alur-card-icon {
+  color: #082f49;
+}
+
+.alur-card-title {
+  position: relative;
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.alur-card-desc {
+  position: relative;
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.75;
+  opacity: 0.8;
+}
+
+/* ================= CTA BAWAH ================= */
+.alur-cta-box {
+  position: relative;
+  z-index: 1;
+  margin-top: 56px;
+  border-radius: 26px;
+  padding: 40px 24px;
+  text-align: center;
+  border: 1px solid var(--border-color);
+  background: linear-gradient(135deg, #f0f9ff 0%, #fff1f2 100%);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.04);
+}
+
+.page.dark .alur-cta-box {
+  background: linear-gradient(135deg, #111827 0%, #1f171b 100%);
+}
+
+.alur-cta-box h3 {
+  margin: 0 0 10px;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.alur-cta-box p {
+  margin: 0 auto 24px;
+  max-width: 520px;
+  font-size: 14px;
+  line-height: 1.65;
+  opacity: 0.78;
+}
+
+.alur-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.alur-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #0284c7, #0369a1);
+  color: #ffffff;
+  padding: 12px 26px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(2, 132, 199, 0.25);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.alur-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(2, 132, 199, 0.35);
+}
+
+.alur-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 24px;
+  border-radius: 9999px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-color);
+  color: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.alur-btn-secondary:hover {
+  transform: translateY(-2px);
+  background-color: var(--hover-bg);
+}
+
+/* ================= KEYFRAMES ================= */
+@keyframes fadeUpEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatGlow {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(28px, -22px) scale(1.08);
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.85;
+  }
+  70% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+/* ================= RESPONSIF ZIG-ZAG DESKTOP ================= */
+@media (min-width: 768px) {
+  .alur-title {
+    font-size: 40px;
+  }
+
+  .alur-subtitle {
+    font-size: 15px;
+  }
+
+  .alur-spine {
+    left: 50%;
+    transform: translateX(-50%);
+    top: 32px;
+    bottom: 32px;
+  }
+
+  .alur-item {
+    display: grid;
+    grid-template-columns: 1fr 64px 1fr;
+    align-items: center;
+    gap: 28px;
+    margin-bottom: 44px;
+  }
+
+  .alur-marker {
+    width: 56px;
+    height: 56px;
+    font-size: 14px;
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+  }
+
+  .alur-card {
+    grid-row: 1;
+    padding: 28px;
+  }
+
+  .alur-item--left .alur-card {
+    grid-column: 1;
+    transform: translateX(-85px) scale(0.95);
+  }
+
+  .alur-item--right .alur-card {
+    grid-column: 3;
+    transform: translateX(85px) scale(0.95);
+  }
+}

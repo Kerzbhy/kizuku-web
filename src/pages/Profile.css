@@ -1,0 +1,324 @@
+/* ================= PROFIL HERO & VISI MISI ================= */
+.profil-wrapper {
+  width: 100%;
+}
+
+.profil-hero {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 48px 0 56px;
+}
+
+.profil-eyebrow {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.55;
+  margin: 0;
+}
+
+.profil-heading {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 12px 0 16px;
+  letter-spacing: -0.02em;
+}
+
+.profil-heading span {
+  color: #0369a1;
+}
+
+.page.dark .profil-heading span {
+  color: #38bdf8;
+}
+
+.profil-lead {
+  max-width: 680px;
+  font-size: 15px;
+  line-height: 1.75;
+  opacity: 0.78;
+  margin: 0;
+}
+
+/* Grid Visi & Misi */
+.visi-misi-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin-top: 36px;
+}
+
+.visi-misi-card {
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 28px;
+  background-color: var(--surface-bg);
+}
+
+.visi-misi-card h3 {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+  color: #0369a1;
+}
+
+.page.dark .visi-misi-card h3 {
+  color: #38bdf8;
+}
+
+.visi-misi-card p,
+.visi-misi-card li {
+  font-size: 14px;
+  line-height: 1.7;
+  opacity: 0.85;
+  margin: 0;
+}
+
+.visi-misi-card ul {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ================= SECTION: KENAPA MEMILIH KAMI? ================= */
+.keunggulan-section {
+  margin: 12px -24px 32px;
+  padding: 60px 24px 72px;
+  background: linear-gradient(180deg, #ffffff 0%, #fff1f2 45%, #ffe4e6 100%);
+}
+
+.page.dark .keunggulan-section {
+  background: linear-gradient(180deg, #0a0a0a 0%, #171717 50%, #1f171b 100%);
+}
+
+.keunggulan-header {
+  max-width: 660px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+.keunggulan-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background-color: #e0f2fe;
+  border: 1px solid #bae6fd;
+  color: #0369a1;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.page.dark .keunggulan-pill {
+  background-color: rgba(14, 165, 233, 0.15);
+  border-color: rgba(56, 189, 248, 0.25);
+  color: #38bdf8;
+}
+
+.keunggulan-title {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.25;
+  margin: 18px 0 14px;
+  color: #0f172a;
+}
+
+.page.dark .keunggulan-title {
+  color: #f8fafc;
+}
+
+.keunggulan-title .highlight-blue {
+  color: #0369a1;
+}
+
+.page.dark .keunggulan-title .highlight-blue {
+  color: #38bdf8;
+}
+
+.keunggulan-subtitle {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #475569;
+}
+
+.page.dark .keunggulan-subtitle {
+  color: #a3a3a3;
+}
+
+/* Grid 4 Kartu */
+.keunggulan-grid {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.keunggulan-card {
+  background-color: #ffffff;
+  border-radius: 22px;
+  padding: 32px 24px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.keunggulan-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
+}
+
+.page.dark .keunggulan-card {
+  background-color: #171717;
+  border-color: #262626;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.keunggulan-icon-box {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 22px;
+  border-radius: 16px;
+  background-color: #f0f9ff;
+  color: #0284c7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.page.dark .keunggulan-icon-box {
+  background-color: rgba(14, 165, 233, 0.14);
+  color: #38bdf8;
+}
+
+.keunggulan-card-title {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #0f172a;
+}
+
+.page.dark .keunggulan-card-title {
+  color: #f5f5f5;
+}
+
+.keunggulan-card-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #64748b;
+}
+
+.page.dark .keunggulan-card-desc {
+  color: #a3a3a3;
+}
+
+/* ================= CTA BAWAH PROFIL ================= */
+.profil-cta {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 24px 0 48px;
+  text-align: center;
+}
+
+.profil-cta p {
+  font-size: 14px;
+  opacity: 0.75;
+  margin: 0 0 20px;
+}
+
+.profil-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.btn-primary-blue {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #0369a1;
+  color: #ffffff;
+  padding: 12px 24px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-primary-blue:hover {
+  background-color: #075985;
+}
+
+.btn-outline-back {
+  display: inline-flex;
+  align-items: center;
+  background: transparent;
+  color: inherit;
+  border: 1px solid var(--border-color);
+  padding: 12px 24px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-outline-back:hover {
+  background-color: var(--hover-bg);
+}
+
+/* ================= RESPONSIF ================= */
+@media (min-width: 640px) {
+  .keunggulan-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  .profil-heading {
+    font-size: 40px;
+  }
+
+  .visi-misi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .keunggulan-title {
+    font-size: 38px;
+  }
+
+  .keunggulan-subtitle {
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .keunggulan-section {
+    margin: 12px -40px 40px;
+    padding: 76px 40px 88px;
+  }
+
+  .keunggulan-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
