@@ -30,11 +30,23 @@ export default function App() {
   const [mobileMenu, setMobileMenu] = useState(false);
   const [showNavbar, setShowNavbar] = useState(true);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [showIntro, setShowIntro] = useState(true);
+  const [introClosing, setIntroClosing] = useState(false);
   const [now, setNow] = useState(new Date());
 
   const lastScrollY = useRef(0);
   const navigate = useNavigate();
   const location = useLocation();
+
+  // Jalankan animasi intro logo setiap kali website dibuka/refresh
+  useEffect(() => {
+    const closeTimer = setTimeout(() => setIntroClosing(true), 1450);
+    const hideTimer = setTimeout(() => setShowIntro(false), 1950);
+    return () => {
+      clearTimeout(closeTimer);
+      clearTimeout(hideTimer);
+    };
+  }, []);
 
   // Otomatis tutup dropdown/drawer & reset navbar saat pindah halaman
   useEffect(() => {
@@ -72,13 +84,13 @@ export default function App() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [mobileMenu, openDropdown]);
 
-  // Kunci scroll body saat side drawer mobile terbuka
+  // Kunci scroll body saat intro tampil atau side drawer mobile terbuka
   useEffect(() => {
-    document.body.style.overflow = mobileMenu ? "hidden" : "";
+    document.body.style.overflow = mobileMenu || showIntro ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
-  }, [mobileMenu]);
+  }, [mobileMenu, showIntro]);
 
   // Update jam setiap detik
   useEffect(() => {
@@ -102,7 +114,28 @@ export default function App() {
   });
 
   return (
-    <div className={isDark ? "page dark" : "page"}>
+    <div
+      className={`${isDark ? "page dark" : "page"} ${
+        showIntro && !introClosing ? "intro-active" : ""
+      }`}
+    >
+      {/* ================= INTRO SPLASH LOGO ================= */}
+      {showIntro && (
+        <div
+          className={`intro-screen ${introClosing ? "is-closing" : ""}`}
+          aria-hidden="true"
+        >
+          <div className="intro-glow" />
+          <div className="intro-logo-wrap">
+            <img
+              src="/images/logo-kizuku.png"
+              alt="Kizuku International Academy"
+              className="intro-logo"
+            />
+          </div>
+        </div>
+      )}
+
       {/* ================= NAVBAR ================= */}
       <header
         className={`navbar ${!showNavbar ? "navbar--hidden" : ""} ${
