@@ -1,0 +1,770 @@
+/* ================= ANIMASI SCROLL REVEAL ================= */
+.program-reveal {
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.program-reveal--up {
+  transform: translateY(34px) scale(0.97);
+}
+
+.program-reveal--left {
+  transform: translateX(-48px) scale(0.97);
+}
+
+.program-reveal--right {
+  transform: translateX(48px) scale(0.97);
+}
+
+.program-reveal.is-visible {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+}
+
+.program-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+/* ================= PILL & HIGHLIGHT TEMA ================= */
+.program-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background-color: #e0f2fe;
+  border: 1px solid #bae6fd;
+  color: #0369a1;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.page.dark .program-pill {
+  background-color: rgba(14, 165, 233, 0.15);
+  border-color: rgba(56, 189, 248, 0.25);
+  color: #38bdf8;
+}
+
+.program-highlight {
+  background: linear-gradient(90deg, #fb7185, #0284c7, #38bdf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ================= HEADER & FILTER ================= */
+.program-hero-section {
+  position: relative;
+  margin: 0 -24px;
+  padding: 40px 24px 68px;
+  background: radial-gradient(
+      ellipse 75% 55% at 50% 35%,
+      rgba(224, 242, 254, 0.55),
+      rgba(255, 228, 230, 0.35) 55%,
+      transparent 80%
+    ),
+    var(--bg-color);
+}
+
+.page.dark .program-hero-section {
+  background: radial-gradient(
+      ellipse 75% 55% at 50% 35%,
+      rgba(14, 165, 233, 0.1),
+      rgba(244, 63, 94, 0.07) 55%,
+      transparent 80%
+    ),
+    var(--bg-color);
+}
+
+.program-container {
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.program-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 32px;
+}
+
+.program-title {
+  margin: 16px 0 12px;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.program-subtitle {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.75;
+  opacity: 0.75;
+}
+
+/* Filter Pill Program */
+.program-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 40px;
+}
+
+.program-filter-btn {
+  padding: 9px 18px;
+  border-radius: 9999px;
+  border: 1px solid var(--border-color);
+  background-color: var(--surface-bg);
+  color: inherit;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.25s ease,
+    border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.program-filter-btn:hover {
+  transform: translateY(-2px);
+  background-color: var(--hover-bg);
+}
+
+.program-filter-btn.active {
+  background: linear-gradient(135deg, #0284c7, #0369a1);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(2, 132, 199, 0.25);
+}
+
+.page.dark .program-filter-btn.active {
+  background: linear-gradient(135deg, #38bdf8, #0284c7);
+  color: #082f49;
+}
+
+/* ================= GRID 2 KARTU PROGRAM ================= */
+.program-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: stretch;
+}
+
+.program-grid--single {
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.program-card {
+  position: relative;
+  border-radius: 24px;
+  border: 1px solid var(--border-color);
+  background-color: var(--surface-bg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.05);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.program-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #0284c7, #38bdf8, #fb7185);
+  z-index: 3;
+  opacity: 0;
+  transform: scaleX(0.35);
+  transform-origin: left;
+  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.program-card.is-visible:hover {
+  transform: translateY(-6px);
+  border-color: #7dd3fc;
+  box-shadow: 0 20px 44px rgba(2, 132, 199, 0.12);
+}
+
+.program-card:hover::before {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.page.dark .program-card {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+.page.dark .program-card.is-visible:hover {
+  border-color: rgba(56, 189, 248, 0.4);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.6);
+}
+
+/* Banner Foto Kartu */
+.program-banner {
+  position: relative;
+  height: 210px;
+  width: 100%;
+  overflow: hidden;
+  background-color: #0f172a;
+}
+
+.program-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.program-card:hover .program-banner img {
+  transform: scale(1.06);
+}
+
+.program-banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 23, 42, 0.08) 0%,
+    rgba(15, 23, 42, 0.65) 100%
+  );
+}
+
+.program-banner-badges {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.program-type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.92);
+  color: #0f172a;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.program-salary-badge {
+  padding: 5px 12px;
+  border-radius: 9999px;
+  background-color: rgba(2, 132, 199, 0.9);
+  color: #ffffff;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+/* Body Kartu */
+.program-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.program-card-title {
+  margin: 0 0 10px;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.program-card-desc {
+  margin: 0 0 20px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  opacity: 0.78;
+}
+
+.program-points {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.program-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 13px;
+  line-height: 1.5;
+  opacity: 0.88;
+}
+
+.program-point-icon {
+  color: #0284c7;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.page.dark .program-point-icon {
+  color: #38bdf8;
+}
+
+/* Tags Bidang / Sektor */
+.program-tags-label {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.55;
+  margin: 0 0 10px;
+}
+
+.program-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 24px;
+}
+
+.program-tag {
+  padding: 5px 11px;
+  border-radius: 9999px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-color);
+  font-size: 11.5px;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+/* Status & Jadwal Pendaftaran di Kartu Program */
+.program-status-box {
+  margin-bottom: 20px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-color);
+}
+
+.program-status-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.program-status-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: #059669;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.page.dark .program-status-live {
+  color: #34d399;
+}
+
+.status-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: #10b981;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+}
+
+.program-status-batch {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 9999px;
+  background-color: #f0f9ff;
+  color: #0369a1;
+}
+
+.page.dark .program-status-batch {
+  background-color: rgba(14, 165, 233, 0.14);
+  color: #38bdf8;
+}
+
+.program-status-dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 12.5px;
+  opacity: 0.82;
+}
+
+.program-status-dates span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Tombol Aksi di Bawah Kartu */
+.program-actions {
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.program-btn-primary {
+  flex: 1;
+  min-width: 150px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 12px 18px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #0284c7, #0369a1);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(2, 132, 199, 0.22);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.program-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(2, 132, 199, 0.34);
+}
+
+.program-btn-detail {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 18px;
+  border-radius: 9999px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-color);
+  color: inherit;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.program-btn-detail:hover {
+  transform: translateY(-2px);
+  background-color: var(--hover-bg);
+}
+
+/* ================= SECTION 2: PERSIAPAN BERSAMA KIZUKU ================= */
+.prep-section {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 64px 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.prep-header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 38px;
+}
+
+.prep-title {
+  margin: 14px 0 10px;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.prep-subtitle {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  opacity: 0.74;
+}
+
+.prep-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.prep-card {
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
+  background-color: var(--surface-bg);
+  padding: 28px 24px;
+  text-align: center;
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.3s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.prep-card.is-visible:hover {
+  transform: translateY(-4px);
+  border-color: #7dd3fc;
+  box-shadow: 0 14px 32px rgba(2, 132, 199, 0.08);
+}
+
+.prep-icon {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 16px;
+  border-radius: 14px;
+  background-color: #f0f9ff;
+  color: #0284c7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.page.dark .prep-icon {
+  background-color: rgba(14, 165, 233, 0.14);
+  color: #38bdf8;
+}
+
+.prep-card h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.prep-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.65;
+  opacity: 0.74;
+}
+
+/* ================= SECTION 3: TABEL PERBANDINGAN SINGKAT ================= */
+.compare-section {
+  max-width: 960px;
+  margin: 0 auto 56px;
+  border-radius: 24px;
+  border: 1px solid var(--border-color);
+  background-color: var(--surface-bg);
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.04);
+}
+
+.compare-header {
+  padding: 24px 24px 18px;
+  border-bottom: 1px solid var(--border-color);
+  text-align: center;
+}
+
+.compare-header h2 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.compare-header p {
+  margin: 0;
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+.compare-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  min-width: 520px;
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 15px 20px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.compare-table tr:last-child td {
+  border-bottom: none;
+}
+
+.compare-table th {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background-color: var(--hover-bg);
+}
+
+.compare-label {
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+/* ================= MODAL DETAIL PROGRAM ================= */
+.program-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background-color: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: progFadeIn 0.25s ease both;
+}
+
+.program-modal {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  max-height: 88vh;
+  overflow-y: auto;
+  border-radius: 24px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  padding: 28px 24px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  animation: progPopIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.program-modal-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  border: 1px solid var(--border-color);
+  background: transparent;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.program-modal-close:hover {
+  background-color: var(--hover-bg);
+}
+
+.program-modal h3 {
+  margin: 14px 0 8px;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.program-modal-intro {
+  margin: 0 0 20px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  opacity: 0.78;
+}
+
+.program-modal-sub {
+  margin: 18px 0 10px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #0369a1;
+}
+
+.page.dark .program-modal-sub {
+  color: #38bdf8;
+}
+
+.program-modal-list {
+  margin: 0 0 20px;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  opacity: 0.88;
+}
+
+@keyframes progFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes progPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ================= RESPONSIF ================= */
+@media (min-width: 768px) {
+  .program-title {
+    font-size: 40px;
+  }
+
+  .program-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .program-grid--single {
+    grid-template-columns: 1fr;
+  }
+
+  .prep-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .prep-title {
+    font-size: 34px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .program-hero-section {
+    margin: 0 -40px;
+    padding: 52px 40px 76px;
+  }
+
+  .program-banner {
+    height: 230px;
+  }
+}

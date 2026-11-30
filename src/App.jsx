@@ -15,6 +15,9 @@ import {
 } from "lucide-react";
 import Profile from "./pages/Profile";
 import Alur from "./pages/Alur";
+import Kontak from "./pages/Kontak";
+import Program from "./pages/Program";
+import Daftar from "./pages/Daftar";
 import "./App.css";
 
 const HOME_STATS = [
@@ -422,6 +425,10 @@ export default function App() {
         />
 
         <Route path="/alur" element={<Alur />} />
+        <Route path="/kontak" element={<Kontak />} />
+        <Route path="/program" element={<Program />} />
+        <Route path="/daftar/:jenis" element={<Daftar />} />
+        <Route path="/daftar" element={<Daftar />} />
 
         <Route
           path="*"
