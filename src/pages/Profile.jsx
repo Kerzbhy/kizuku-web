@@ -7,11 +7,26 @@ import {
   Briefcase,
   Users,
   PlaneTakeoff,
-  ChevronLeft,
-  ChevronRight,
   ArrowRight,
 } from "lucide-react";
 import "./Profile.css";
+
+// Otomatis memuat gambar dari folder src/assest atau src/assets
+const logoModules = import.meta.glob(
+  [
+    "../assest/**/*.{png,jpg,jpeg,webp,svg}",
+    "../assets/**/*.{png,jpg,jpeg,webp,svg}",
+  ],
+  { eager: true, import: "default" },
+);
+
+const getPartnerLogo = (keywords) => {
+  const match = Object.entries(logoModules).find(([path]) => {
+    const fileName = path.split("/").pop().toLowerCase();
+    return keywords.some((kw) => fileName.includes(kw));
+  });
+  return match ? match[1] : "";
+};
 
 const KEUNGGULAN_LIST = [
   {
@@ -56,65 +71,57 @@ const PARTNERSHIP_LIST = [
     name: "Universitas Hasanuddin",
     short: "UNHAS",
     color: "#b91c1c",
-    banner:
-      "https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=700&q=80",
-    logo: "", // contoh: "/images/partners/unhas.png"
-    desc: "Universitas Hasanuddin merupakan salah satu perguruan tinggi negeri terkemuka di Indonesia Timur yang berlokasi di Makassar dan memiliki berbagai bidang keilmuan.",
+    logo: getPartnerLogo(["unhas", "hasanuddin"]),
   },
   {
     name: "Universitas Halu Oleo",
     short: "UHO",
     color: "#1d4ed8",
-    banner:
-      "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=700&q=80",
-    logo: "", // contoh: "/images/partners/uho.png"
-    desc: "Universitas Halu Oleo merupakan salah satu perguruan tinggi negeri terkemuka di Sulawesi Tenggara yang berkomitmen dalam mencetak lulusan berkualitas dan kompeten.",
+    logo: getPartnerLogo(["uho", "halu"]),
   },
   {
     name: "Universitas Muslim Indonesia (UMI)",
     short: "UMI",
     color: "#15803d",
-    banner:
-      "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=700&q=80",
-    logo: "", // contoh: "/images/partners/umi.png"
-    desc: "Universitas Muslim Indonesia merupakan salah satu perguruan tinggi swasta terkemuka di Makassar yang memiliki berbagai program studi dan pengembangan karier mahasiswa.",
+    logo: getPartnerLogo(["umi", "muslim"]),
   },
   {
     name: "Universitas Islam Negeri Alauddin Makassar",
     short: "UINAM",
     color: "#047857",
-    banner:
-      "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=700&q=80",
-    logo: "",
-    desc: "Universitas Islam Negeri Alauddin Makassar merupakan perguruan tinggi negeri di Makassar yang aktif mengembangkan pendidikan serta kompetensi lulusan berdaya saing.",
+    logo: getPartnerLogo(["uin", "alauddin"]),
   },
   {
     name: "Politeknik Negeri Ujung Pandang",
     short: "PNUP",
     color: "#0284c7",
-    banner:
-      "https://images.unsplash.com/photo-1531482615713-2afd69097998?w=700&q=80",
-    logo: "",
-    desc: "Politeknik Negeri Ujung Pandang merupakan perguruan tinggi vokasi negeri di Makassar yang fokus pada pengembangan keterampilan teknis sesuai kebutuhan industri.",
+    logo: getPartnerLogo(["pnup", "ujung"]),
   },
   {
     name: "Universitas Negeri Makassar",
     short: "UNM",
     color: "#d97706",
-    banner:
-      "https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=700&q=80",
-    logo: "",
-    desc: "Universitas Negeri Makassar merupakan salah satu perguruan tinggi negeri di Sulawesi Selatan dengan berbagai program studi dan pembinaan SDM unggul.",
+    logo: getPartnerLogo(["unm", "negeri_makassar", "negeri-makassar"]),
   },
 ];
+
+// Duplikasi 2x agar looping sambung tanpa putus
+const MARQUEE_ITEMS = [...PARTNERSHIP_LIST, ...PARTNERSHIP_LIST];
 
 export default function Profile({ onBackHome }) {
   const [visibleMap, setVisibleMap] = useState({});
   const [failedLogos, setFailedLogos] = useState({});
-  const pageRef = useRef(null);
-  const partnerTrackRef = useRef(null);
+  const [isDragging, setIsDragging] = useState(false);
 
-  // Scroll Reveal Animation untuk semua elemen [data-reveal-id]
+  const pageRef = useRef(null);
+  const marqueeRef = useRef(null);
+  const isPausedRef = useRef(false);
+  const isDraggingRef = useRef(false);
+  const startXRef = useRef(0);
+  const startScrollRef = useRef(0);
+  const scrollPosRef = useRef(0);
+
+  // Scroll Reveal Animation untuk section & kartu
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -131,7 +138,7 @@ export default function Profile({ onBackHome }) {
       {
         threshold: 0.1,
         rootMargin: "0px 0px -30px 0px",
-      }
+      },
     );
 
     const elements = pageRef.current?.querySelectorAll("[data-reveal-id]");
@@ -140,12 +147,103 @@ export default function Profile({ onBackHome }) {
     return () => observer.disconnect();
   }, []);
 
-  const scrollPartners = (direction) => {
-    if (!partnerTrackRef.current) return;
-    partnerTrackRef.current.scrollBy({
-      left: direction * 362,
-      behavior: "smooth",
-    });
+  // Auto-scroll lambat + Drag kiri/kanan pakai mouse
+  useEffect(() => {
+    let rafId;
+    let lastTime = performance.now();
+    const speedPxPerSec = 32; // makin kecil = makin lambat
+
+    const tick = (now) => {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      const el = marqueeRef.current;
+      if (el && !isPausedRef.current && !isDraggingRef.current) {
+        const half = el.scrollWidth / 2;
+        if (half > 0) {
+          scrollPosRef.current += speedPxPerSec * dt;
+          if (scrollPosRef.current >= half) {
+            scrollPosRef.current -= half;
+          }
+          el.scrollLeft = scrollPosRef.current;
+        }
+      }
+
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+
+    const handleMouseMove = (e) => {
+      if (!isDraggingRef.current || !marqueeRef.current) return;
+      e.preventDefault();
+
+      const el = marqueeRef.current;
+      const half = el.scrollWidth / 2;
+      if (half <= 0) return;
+
+      const walk = e.pageX - startXRef.current;
+      let next = startScrollRef.current - walk;
+
+      // Wrap mulus jika digeser jauh ke kiri atau ke kanan
+      while (next < 0) {
+        next += half;
+        startScrollRef.current += half;
+      }
+      while (next >= half) {
+        next -= half;
+        startScrollRef.current -= half;
+      }
+
+      scrollPosRef.current = next;
+      el.scrollLeft = next;
+    };
+
+    const handleMouseUp = () => {
+      if (!isDraggingRef.current) return;
+      isDraggingRef.current = false;
+      setIsDragging(false);
+    };
+
+    window.addEventListener("mousemove", handleMouseMove);
+    window.addEventListener("mouseup", handleMouseUp);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("mousemove", handleMouseMove);
+      window.removeEventListener("mouseup", handleMouseUp);
+    };
+  }, []);
+
+  const handleMouseDown = (e) => {
+    if (!marqueeRef.current) return;
+    isDraggingRef.current = true;
+    setIsDragging(true);
+    startXRef.current = e.pageX;
+    startScrollRef.current = marqueeRef.current.scrollLeft;
+    scrollPosRef.current = marqueeRef.current.scrollLeft;
+  };
+
+  const handleTouchStart = () => {
+    isPausedRef.current = true;
+    if (marqueeRef.current) {
+      scrollPosRef.current = marqueeRef.current.scrollLeft;
+    }
+  };
+
+  const handleTouchEnd = () => {
+    if (marqueeRef.current) {
+      scrollPosRef.current = marqueeRef.current.scrollLeft;
+    }
+    isPausedRef.current = false;
+  };
+
+  const handleMarqueeScroll = () => {
+    if (!marqueeRef.current) return;
+    // Sinkronkan posisi saat user geser via touchpad / sentuhan jari
+    if (isPausedRef.current && !isDraggingRef.current) {
+      scrollPosRef.current = marqueeRef.current.scrollLeft;
+    }
   };
 
   const isVisible = (id) => (visibleMap[id] ? "is-visible" : "");
@@ -174,7 +272,7 @@ export default function Profile({ onBackHome }) {
           <div
             data-reveal-id="visi-card"
             className={`visi-misi-card reveal reveal-left ${isVisible(
-              "visi-card"
+              "visi-card",
             )}`}
           >
             <h3>Visi Kami</h3>
@@ -188,7 +286,7 @@ export default function Profile({ onBackHome }) {
           <div
             data-reveal-id="misi-card"
             className={`visi-misi-card reveal reveal-right ${isVisible(
-              "misi-card"
+              "misi-card",
             )}`}
           >
             <h3>Misi Kami</h3>
@@ -215,7 +313,7 @@ export default function Profile({ onBackHome }) {
         <div
           data-reveal-id="keunggulan-head"
           className={`keunggulan-header reveal reveal-up ${isVisible(
-            "keunggulan-head"
+            "keunggulan-head",
           )}`}
         >
           <div className="keunggulan-pill">
@@ -225,9 +323,7 @@ export default function Profile({ onBackHome }) {
 
           <h2 className="keunggulan-title">
             Keunggulan{" "}
-            <span className="highlight-blue">
-              Kizuku International Academy
-            </span>
+            <span className="highlight-blue">Kizuku International Academy</span>
           </h2>
 
           <p className="keunggulan-subtitle">
@@ -247,7 +343,7 @@ export default function Profile({ onBackHome }) {
                 data-reveal-id={revealId}
                 style={{ transitionDelay: `${(idx % 4) * 85}ms` }}
                 className={`keunggulan-card reveal reveal-up ${isVisible(
-                  revealId
+                  revealId,
                 )}`}
               >
                 <div className="keunggulan-icon-box">
@@ -261,86 +357,77 @@ export default function Profile({ onBackHome }) {
         </div>
       </section>
 
-      {/* ================= 3. PARTNERSHIP CAROUSEL ================= */}
+      {/* ================= 3. PARTNERSHIP (GESER LAMBAT + BISA DI-DRAG) ================= */}
       <section className="partnership-section">
         <div
           data-reveal-id="partner-head"
           className={`partnership-header reveal reveal-up ${isVisible(
-            "partner-head"
+            "partner-head",
           )}`}
         >
-          <h2 className="partnership-title">Partnership</h2>
+          <div className="keunggulan-pill">
+            <Sparkles size={13} />
+            <span>MITRA PENDIDIKAN</span>
+          </div>
+
+          <h2 className="partnership-title">
+            Partnership <span>Kami</span>
+          </h2>
+
           <p className="partnership-subtitle">
             Kami bekerja sama dengan berbagai institusi pendidikan terkemuka
             untuk memberikan pendidikan terbaik.
           </p>
         </div>
 
-        <div className="partnership-carousel">
-          <button
-            type="button"
-            onClick={() => scrollPartners(-1)}
-            aria-label="Geser partner ke kiri"
-            className="partner-nav-btn partner-nav-btn--prev"
-          >
-            <ChevronLeft size={20} />
-          </button>
-
-          <div ref={partnerTrackRef} className="partnership-track">
-            {PARTNERSHIP_LIST.map((partner, idx) => {
-              const revealId = `partner-${idx}`;
+        <div
+          ref={marqueeRef}
+          data-reveal-id="partner-marquee"
+          onMouseDown={handleMouseDown}
+          onMouseEnter={() => {
+            isPausedRef.current = true;
+          }}
+          onMouseLeave={() => {
+            isPausedRef.current = false;
+          }}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          onScroll={handleMarqueeScroll}
+          className={`partnership-marquee reveal reveal-up ${isVisible(
+            "partner-marquee",
+          )} ${isDragging ? "is-dragging" : ""}`}
+        >
+          <div className="partnership-marquee-track">
+            {MARQUEE_ITEMS.map((partner, idx) => {
               const showImageLogo = partner.logo && !failedLogos[idx];
 
               return (
-                <article
+                <div
                   key={idx}
-                  data-reveal-id={revealId}
-                  style={{ transitionDelay: `${(idx % 3) * 90}ms` }}
-                  className={`partner-card reveal reveal-up ${isVisible(
-                    revealId
-                  )}`}
+                  title={partner.name}
+                  className="partner-logo-card"
                 >
-                  <div className="partner-banner">
-                    <img src={partner.banner} alt={partner.name} />
-                  </div>
-
-                  <div className="partner-logo-box">
-                    {showImageLogo ? (
-                      <img
-                        src={partner.logo}
-                        alt={`Logo ${partner.name}`}
-                        onError={() =>
-                          setFailedLogos((prev) => ({ ...prev, [idx]: true }))
-                        }
-                      />
-                    ) : (
-                      <div
-                        className="partner-logo-fallback"
-                        style={{ backgroundColor: partner.color }}
-                      >
-                        {partner.short}
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="partner-body">
-                    <h3 className="partner-name">{partner.name}</h3>
-                    <div className="partner-accent-line" />
-                    <p className="partner-desc">{partner.desc}</p>
-                  </div>
-                </article>
+                  {showImageLogo ? (
+                    <img
+                      src={partner.logo}
+                      alt={partner.name}
+                      draggable={false}
+                      onError={() =>
+                        setFailedLogos((prev) => ({ ...prev, [idx]: true }))
+                      }
+                    />
+                  ) : (
+                    <div
+                      className="partner-logo-fallback"
+                      style={{ backgroundColor: partner.color }}
+                    >
+                      {partner.short}
+                    </div>
+                  )}
+                </div>
               );
             })}
           </div>
-
-          <button
-            type="button"
-            onClick={() => scrollPartners(1)}
-            aria-label="Geser partner ke kanan"
-            className="partner-nav-btn partner-nav-btn--next"
-          >
-            <ChevronRight size={20} />
-          </button>
         </div>
       </section>
 

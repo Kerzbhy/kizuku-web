@@ -57,7 +57,7 @@
 }
 
 .profil-heading span {
-  background: linear-gradient(90deg, #0284c7, #38bdf8);
+  background: linear-gradient(90deg, #fb7185, #0284c7, #38bdf8);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -91,13 +91,13 @@
 
 .visi-misi-card.is-visible:hover {
   transform: translateY(-4px);
-  border-color: #bae6fd;
+  border-color: #7dd3fc;
   box-shadow: 0 14px 32px rgba(2, 132, 199, 0.08);
 }
 
 .page.dark .visi-misi-card.is-visible:hover {
   border-color: rgba(56, 189, 248, 0.35);
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
 }
 
 .visi-misi-card h3 {
@@ -133,12 +133,25 @@
 /* ================= SECTION: KENAPA MEMILIH KAMI? ================= */
 .keunggulan-section {
   margin: 0 -24px;
-  padding: 64px 24px 76px;
-  background: linear-gradient(180deg, #ffffff 0%, #fff1f2 45%, #ffe4e6 100%);
+  padding: 68px 24px 76px;
+  border-top: 1px solid var(--border-color);
+  background: radial-gradient(
+      ellipse 80% 60% at 50% 45%,
+      rgba(224, 242, 254, 0.55),
+      rgba(255, 228, 230, 0.38) 55%,
+      transparent 80%
+    ),
+    var(--bg-color);
 }
 
 .page.dark .keunggulan-section {
-  background: linear-gradient(180deg, #0a0a0a 0%, #171717 50%, #1f171b 100%);
+  background: radial-gradient(
+      ellipse 80% 60% at 50% 45%,
+      rgba(14, 165, 233, 0.1),
+      rgba(244, 63, 94, 0.07) 55%,
+      transparent 80%
+    ),
+    var(--bg-color);
 }
 
 .keunggulan-header {
@@ -173,30 +186,22 @@
   font-weight: 800;
   line-height: 1.25;
   margin: 18px 0 14px;
-  color: #0f172a;
-}
-
-.page.dark .keunggulan-title {
-  color: #f8fafc;
+  color: var(--text-color);
 }
 
 .keunggulan-title .highlight-blue {
-  color: #0369a1;
-}
-
-.page.dark .keunggulan-title .highlight-blue {
-  color: #38bdf8;
+  background: linear-gradient(90deg, #0284c7, #38bdf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .keunggulan-subtitle {
   margin: 0;
   font-size: 14px;
   line-height: 1.7;
-  color: #475569;
-}
-
-.page.dark .keunggulan-subtitle {
-  color: #a3a3a3;
+  color: inherit;
+  opacity: 0.75;
 }
 
 .keunggulan-grid {
@@ -208,26 +213,30 @@
 }
 
 .keunggulan-card {
-  background-color: #ffffff;
+  background-color: var(--surface-bg);
   border-radius: 22px;
   padding: 32px 24px;
   text-align: center;
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.04);
   transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
     transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.25s ease;
+    border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .keunggulan-card.is-visible:hover {
   transform: translateY(-6px);
-  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.09);
+  border-color: #7dd3fc;
+  box-shadow: 0 18px 38px rgba(2, 132, 199, 0.1);
 }
 
 .page.dark .keunggulan-card {
-  background-color: #171717;
-  border-color: #262626;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.page.dark .keunggulan-card.is-visible:hover {
+  border-color: rgba(56, 189, 248, 0.4);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
 }
 
 .keunggulan-icon-box {
@@ -264,248 +273,160 @@
   font-size: 16px;
   font-weight: 700;
   line-height: 1.4;
-  color: #0f172a;
-}
-
-.page.dark .keunggulan-card-title {
-  color: #f5f5f5;
+  color: var(--text-color);
 }
 
 .keunggulan-card-desc {
   margin: 0;
   font-size: 13px;
   line-height: 1.7;
-  color: #64748b;
+  color: inherit;
+  opacity: 0.72;
 }
 
-.page.dark .keunggulan-card-desc {
-  color: #a3a3a3;
-}
-
-/* ================= SECTION: PARTNERSHIP (SESUAI FOTO) ================= */
+/* ================= SECTION: PARTNERSHIP (SELARAS TEMA) ================= */
 .partnership-section {
   margin: 0 -24px 32px;
-  padding: 68px 24px 80px;
-  background: linear-gradient(180deg, #e2e8f0 0%, #f1f5f9 60%, #e2e8f0 100%);
+  padding: 68px 0 76px;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  background: radial-gradient(
+      ellipse 70% 55% at 50% 55%,
+      rgba(224, 242, 254, 0.48),
+      transparent 75%
+    ),
+    var(--bg-color);
+  overflow: hidden;
 }
 
 .page.dark .partnership-section {
-  background: linear-gradient(180deg, #111827 0%, #0f172a 60%, #0a0a0a 100%);
+  background: radial-gradient(
+      ellipse 70% 55% at 50% 55%,
+      rgba(56, 189, 248, 0.08),
+      transparent 75%
+    ),
+    var(--bg-color);
 }
 
 .partnership-header {
   max-width: 620px;
-  margin: 0 auto 42px;
+  margin: 0 auto 40px;
+  padding: 0 24px;
   text-align: center;
 }
 
 .partnership-title {
-  margin: 0 0 12px;
-  font-size: 34px;
+  margin: 16px 0 12px;
+  font-size: 32px;
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: #881337;
+  color: var(--text-color);
 }
 
-.page.dark .partnership-title {
-  color: #fb7185;
+.partnership-title span {
+  background: linear-gradient(90deg, #fb7185, #0284c7, #38bdf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .partnership-subtitle {
   margin: 0;
   font-size: 14px;
   line-height: 1.65;
-  color: #475569;
+  color: inherit;
+  opacity: 0.75;
 }
 
-.page.dark .partnership-subtitle {
-  color: #94a3b8;
-}
-
-/* Carousel Wrapper */
-.partnership-carousel {
+/* Container Marquee bisa di-drag & scroll kiri-kanan */
+.partnership-marquee {
   position: relative;
-  max-width: 1160px;
+  width: 100%;
+  max-width: 1200px;
   margin: 0 auto;
-}
-
-.partnership-track {
-  display: flex;
-  gap: 22px;
   overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  padding: 8px 4px 20px;
+  overflow-y: hidden;
+  padding: 12px 0;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
   scrollbar-width: none;
   -ms-overflow-style: none;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
 }
 
-.partnership-track::-webkit-scrollbar {
+.partnership-marquee::-webkit-scrollbar {
   display: none;
 }
 
-/* Tombol Panah Kiri / Kanan */
-.partner-nav-btn {
-  position: absolute;
-  top: 52%;
-  transform: translateY(-50%);
-  z-index: 10;
-  width: 42px;
-  height: 42px;
-  border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  background-color: rgba(255, 255, 255, 0.92);
-  color: #0284c7;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14);
-  transition: transform 0.2s ease, background-color 0.2s ease;
+.partnership-marquee.is-dragging {
+  cursor: grabbing;
 }
 
-.partner-nav-btn:hover {
-  transform: translateY(-50%) scale(1.08);
-  background-color: #ffffff;
-}
-
-.page.dark .partner-nav-btn {
-  background-color: rgba(23, 23, 23, 0.9);
-  border-color: #334155;
-  color: #38bdf8;
-}
-
-.partner-nav-btn--prev {
-  left: 6px;
-}
-
-.partner-nav-btn--next {
-  right: 6px;
-}
-
-/* Kartu Kampus Partner */
-.partner-card {
-  flex: 0 0 285px;
-  scroll-snap-align: start;
-  background-color: #ffffff;
-  border-radius: 22px;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+.partnership-marquee-track {
   display: flex;
-  flex-direction: column;
-  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.25s ease;
+  width: max-content;
 }
 
-.partner-card.is-visible:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 20px 42px rgba(15, 23, 42, 0.14);
-}
-
-.page.dark .partner-card {
-  background-color: #171717;
-  border-color: #262626;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-}
-
-.partner-banner {
-  height: 165px;
-  width: 100%;
-  overflow: hidden;
-  background-color: #cbd5e1;
-}
-
-.partner-banner img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.5s ease;
-}
-
-.partner-card:hover .partner-banner img {
-  transform: scale(1.06);
-}
-
-/* Kotak Logo Mengambang di Tengah */
-.partner-logo-box {
-  width: 76px;
-  height: 76px;
-  margin: -38px auto 16px;
-  position: relative;
-  z-index: 2;
-  border-radius: 18px;
+/* Kotak Logo Saja (Clean Border sesuai Tema) */
+.partner-logo-card {
+  flex: 0 0 auto;
+  width: 150px;
+  height: 105px;
+  margin-right: 20px;
+  border-radius: 20px;
   background-color: #ffffff;
-  padding: 10px;
+  border: 1px solid var(--border-color);
+  padding: 16px 20px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
-  border: 1px solid #f1f5f9;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.partner-logo-box img {
-  width: 100%;
-  height: 100%;
+.partner-logo-card:hover {
+  transform: translateY(-4px) scale(1.05);
+  border-color: #7dd3fc;
+  box-shadow: 0 14px 32px rgba(2, 132, 199, 0.12);
+}
+
+.partner-logo-card img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
   object-fit: contain;
   display: block;
+  pointer-events: none;
+  -webkit-user-drag: none;
 }
 
 .partner-logo-fallback {
-  width: 100%;
-  height: 100%;
-  border-radius: 10px;
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: "IBM Plex Mono", monospace;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
   color: #ffffff;
   letter-spacing: 0.04em;
-}
-
-.partner-body {
-  padding: 0 22px 26px;
-  text-align: center;
-  flex: 1;
-}
-
-.partner-name {
-  margin: 0;
-  font-size: 17px;
-  font-weight: 800;
-  line-height: 1.35;
-  color: #0f172a;
-}
-
-.page.dark .partner-name {
-  color: #f8fafc;
-}
-
-.partner-accent-line {
-  width: 34px;
-  height: 3px;
-  margin: 12px auto 14px;
-  border-radius: 9999px;
-  background-color: #0284c7;
-}
-
-.page.dark .partner-accent-line {
-  background-color: #38bdf8;
-}
-
-.partner-desc {
-  margin: 0;
-  font-size: 13px;
-  line-height: 1.65;
-  color: #64748b;
-}
-
-.page.dark .partner-desc {
-  color: #a3a3a3;
 }
 
 /* ================= CTA BAWAH PROFIL ================= */
@@ -533,7 +454,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background-color: #0369a1;
+  background: linear-gradient(135deg, #0284c7, #0369a1);
   color: #ffffff;
   padding: 12px 24px;
   border-radius: 9999px;
@@ -542,12 +463,13 @@
   text-decoration: none;
   border: none;
   cursor: pointer;
-  transition: transform 0.2s ease, background-color 0.2s ease;
+  box-shadow: 0 8px 20px rgba(2, 132, 199, 0.22);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn-primary-blue:hover {
   transform: translateY(-2px);
-  background-color: #075985;
+  box-shadow: 0 12px 26px rgba(2, 132, 199, 0.32);
 }
 
 .btn-outline-back {
@@ -576,12 +498,11 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .partner-card {
-    flex: 0 0 320px;
-  }
-
-  .partner-nav-btn {
-    display: inline-flex;
+  .partner-logo-card {
+    width: 185px;
+    height: 120px;
+    margin-right: 24px;
+    padding: 18px 24px;
   }
 }
 
@@ -603,7 +524,7 @@
   }
 
   .partnership-title {
-    font-size: 40px;
+    font-size: 38px;
   }
 }
 
@@ -619,10 +540,6 @@
 
   .partnership-section {
     margin: 0 -40px 40px;
-    padding: 76px 40px 88px;
-  }
-
-  .partner-card {
-    flex: 0 0 340px;
+    padding: 76px 0 88px;
   }
 }
