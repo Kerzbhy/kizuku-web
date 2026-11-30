@@ -24,10 +24,19 @@ const HOME_STATS = [
   { value: "100", accent: "+", label: "Alumni Ditempatkan" },
   { value: "87", accent: "%", label: "Tingkat Keberhasilan" },
   { value: "1", accent: "+", label: "Tahun Pengalaman" },
-  { value: "1", accent: "", label: "Program Tersedia" },
+  { value: "2", accent: "", label: "Program Tersedia" },
+];
+
+const LANG_OPTIONS = [
+  { code: "id", label: "ID", title: "Bahasa Indonesia" },
+  { code: "en", label: "EN", title: "English" },
+  { code: "jp", label: "JP", title: "日本語" },
 ];
 
 export default function App() {
+  const [lang, setLang] = useState(
+    () => localStorage.getItem("kizuku-lang") || "id",
+  );
   const [isDark, setIsDark] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(false);
   const [mobileMenu, setMobileMenu] = useState(false);
@@ -40,6 +49,77 @@ export default function App() {
   const lastScrollY = useRef(0);
   const navigate = useNavigate();
   const location = useLocation();
+
+  // Terjemahkan seluruh halaman otomatis tanpa refresh browser
+  const handleLangChange = (code) => {
+    if (code === lang) return;
+
+    setLang(code);
+    localStorage.setItem("kizuku-lang", code);
+
+    const host = window.location.hostname;
+
+    if (code === "id") {
+      document.cookie =
+        "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+      if (host !== "localhost") {
+        document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=${host};`;
+        document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.${host};`;
+      }
+
+      // 1. Coba klik tombol "Show Original" milik Google Translate tanpa reload
+      let restoreBtn = document.querySelector('[id$=".restore"]');
+      if (!restoreBtn) {
+        try {
+          const bannerFrame = document.querySelector(
+            "iframe.goog-te-banner-frame, iframe.VIpgJd-ZVi9od-ORHb-OEVmcd",
+          );
+          restoreBtn =
+            bannerFrame?.contentDocument?.querySelector('[id$=".restore"]') ||
+            null;
+        } catch {
+          restoreBtn = null;
+        }
+      }
+
+      if (restoreBtn) {
+        restoreBtn.click();
+        return;
+      }
+
+      // 2. Alternatif kembalikan lewat dropdown tersembunyi tanpa reload
+      const combo = document.querySelector(".goog-te-combo");
+      if (combo) {
+        const hasIdOption = Array.from(combo.options).some(
+          (opt) => opt.value === "id",
+        );
+        combo.value = hasIdOption ? "id" : "";
+        combo.dispatchEvent(new Event("change"));
+      }
+      return;
+    }
+
+    // Untuk bahasa Inggris (en) & Jepang (ja)
+    const googleCode = code === "jp" ? "ja" : code;
+    const cookieVal = `/id/${googleCode}`;
+    document.cookie = `googtrans=${cookieVal}; path=/;`;
+    if (host !== "localhost") {
+      document.cookie = `googtrans=${cookieVal}; path=/; domain=${host};`;
+      document.cookie = `googtrans=${cookieVal}; path=/; domain=.${host};`;
+    }
+
+    const triggerCombo = (attempt = 0) => {
+      const combo = document.querySelector(".goog-te-combo");
+      if (combo) {
+        combo.value = googleCode;
+        combo.dispatchEvent(new Event("change"));
+      } else if (attempt < 15) {
+        setTimeout(() => triggerCombo(attempt + 1), 150);
+      }
+    };
+
+    triggerCombo();
+  };
 
   // Jalankan animasi intro logo setiap kali website dibuka/refresh
   useEffect(() => {
@@ -187,16 +267,36 @@ export default function App() {
           </div>
         </nav>
 
-        {/* Tombol Kanan */}
+        {/* Tombol Kanan: Konsultasi | ID/EN/JP | Mode Malam */}
         <div className="nav-actions">
           <a
-            href="https://wa.me/6281234567890"
+            href="https://wa.me/6282261888851"
             target="_blank"
             rel="noreferrer"
             className="btn-pill"
           >
             Konsultasi
           </a>
+
+          {/* Pilihan Bahasa ID | EN | JP (tidak ikut diterjemahkan) */}
+          <div
+            className="lang-switcher notranslate"
+            translate="no"
+            role="group"
+            aria-label="Pilih Bahasa"
+          >
+            {LANG_OPTIONS.map((item) => (
+              <button
+                key={item.code}
+                type="button"
+                title={item.title}
+                onClick={() => handleLangChange(item.code)}
+                className={`lang-btn ${lang === item.code ? "active" : ""}`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
 
           <button
             type="button"
@@ -306,7 +406,7 @@ export default function App() {
 
         <div className="mobile-drawer-footer">
           <a
-            href="https://wa.me/6281234567890"
+            href="https://wa.me/6282261888851"
             target="_blank"
             rel="noreferrer"
             className="mobile-drawer-cta"
@@ -315,7 +415,7 @@ export default function App() {
             <ArrowRight size={16} />
           </a>
 
-          <p className="mobile-drawer-copy">
+          <p className="mobile-drawer-copy notranslate" translate="no">
             © {now.getFullYear()} KIZUKU INTERNATIONAL ACADEMY
           </p>
         </div>
@@ -353,7 +453,7 @@ export default function App() {
               </section>
 
               <section className="home-content">
-                <p className="home-eyebrow">
+                <p className="home-eyebrow notranslate" translate="no">
                   <span className="home-eyebrow-dot" />
                   <span>KIZUKU INTERNATIONAL ACADEMY</span>
                 </p>
@@ -365,9 +465,9 @@ export default function App() {
                 </h1>
 
                 <p className="home-desc">
-                  LPK Kizuku International Academy hadir untuk mempersiapkan kamu
-                  dengan pelatihan bahasa, budaya, dan skill kerja terbaik menuju
-                  Jepang.
+                  LPK Kizuku International Academy hadir untuk mempersiapkan
+                  kamu dengan pelatihan bahasa, budaya, dan skill kerja terbaik
+                  menuju Jepang.
                 </p>
 
                 <div className="home-actions">
@@ -377,7 +477,7 @@ export default function App() {
                   </Link>
 
                   <a
-                    href="https://wa.me/6281234567890"
+                    href="https://wa.me/6282261888851"
                     target="_blank"
                     rel="noreferrer"
                     className="home-btn-secondary"
@@ -387,7 +487,11 @@ export default function App() {
                 </div>
 
                 <div className="home-alumni">
-                  <div className="alumni-avatars" aria-hidden="true">
+                  <div
+                    className="alumni-avatars notranslate"
+                    translate="no"
+                    aria-hidden="true"
+                  >
                     <span className="alumni-circle alumni-circle--r">R</span>
                     <span className="alumni-circle alumni-circle--a">A</span>
                     <span className="alumni-circle alumni-circle--s">S</span>
@@ -402,7 +506,10 @@ export default function App() {
                 <div className="home-stats-grid">
                   {HOME_STATS.map((item, idx) => (
                     <div key={idx} className="home-stat-item">
-                      <p className="home-stat-number">
+                      <p
+                        className="home-stat-number notranslate"
+                        translate="no"
+                      >
                         {item.value}
                         {item.accent && (
                           <span className="home-stat-accent">
@@ -424,9 +531,9 @@ export default function App() {
           element={<Profile onBackHome={() => navigate("/")} />}
         />
 
+        <Route path="/program" element={<Program />} />
         <Route path="/alur" element={<Alur />} />
         <Route path="/kontak" element={<Kontak />} />
-        <Route path="/program" element={<Program />} />
         <Route path="/daftar/:jenis" element={<Daftar />} />
         <Route path="/daftar" element={<Daftar />} />
 
@@ -451,7 +558,9 @@ export default function App() {
       <footer className="footer">
         <div className="manifesto-box">
           <p className="manifesto-text">
-            KIZUKU ACADEMY.
+            <span className="notranslate" translate="no">
+              KIZUKU ACADEMY.
+            </span>
             <br />
             DARI INDONESIA,
             <br />
@@ -462,12 +571,12 @@ export default function App() {
             WUJUDKAN KARIER IMPIAN.
           </p>
 
-          <p className="copyright">
+          <p className="copyright notranslate" translate="no">
             © {now.getFullYear()} KIZUKU INTERNATIONAL ACADEMY
           </p>
         </div>
 
-        <div className="clock-box">
+        <div className="clock-box notranslate" translate="no">
           <p className="clock-date">{dateStr}</p>
           <p className="clock-time">{timeStr} WITA</p>
         </div>

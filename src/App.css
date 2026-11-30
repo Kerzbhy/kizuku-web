@@ -139,7 +139,7 @@
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .btn-pill {
@@ -175,6 +175,44 @@
 .btn-circle:hover,
 .btn-mobile-menu:hover {
   background-color: var(--hover-bg);
+}
+
+/* ================= SWITCHER BAHASA (ID / EN / JP) ================= */
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 3px;
+  gap: 2px;
+  border-radius: 9999px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-color);
+}
+
+.lang-btn {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  height: 28px;
+  padding: 0 7px;
+  border-radius: 9999px;
+  cursor: pointer;
+  opacity: 0.58;
+  transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+
+.lang-btn:hover {
+  opacity: 1;
+  background-color: var(--hover-bg);
+}
+
+.lang-btn.active {
+  opacity: 1;
+  background-color: var(--text-color);
+  color: var(--bg-color);
 }
 
 /* ================= SIDE DRAWER MOBILE BERANIMASI ================= */
@@ -389,7 +427,6 @@
   transition: filter 0.35s ease, box-shadow 0.35s ease;
 }
 
-/* Efek spotlight: 2 foto lain meredup saat 1 foto disentuh */
 .collage-grid:hover .collage-item:not(:hover) {
   filter: brightness(0.68) saturate(0.85);
 }
@@ -399,7 +436,6 @@
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
 }
 
-/* Efek kilau cahaya melintas saat hover */
 .collage-item::after {
   content: "";
   position: absolute;
@@ -419,7 +455,6 @@
   transition: transform 0.7s ease;
 }
 
-/* Animasi tirai masuk bergantian tiap foto */
 .collage-item:nth-child(1) {
   animation: photoRevealLeft 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
 }
@@ -449,7 +484,6 @@
   will-change: transform;
 }
 
-/* Gerakan hidup pelan (Ken Burns) beda arah tiap foto */
 .collage-item:nth-child(1) img {
   animation: kenBurnsOne 12s ease-in-out infinite alternate;
 }
@@ -466,7 +500,6 @@
   animation-play-state: paused;
 }
 
-/* Keyframes Animasi Foto */
 @keyframes photoRevealLeft {
   from {
     clip-path: inset(0 100% 0 0);
@@ -834,7 +867,6 @@
   display: block;
 }
 
-/* Tahan animasi foto beranda sampai intro selesai mengangkat */
 .page.intro-active .collage-item {
   animation: none;
   opacity: 0;
@@ -885,6 +917,11 @@
 
   .btn-pill {
     display: inline-flex;
+  }
+
+  .lang-btn {
+    font-size: 11px;
+    padding: 0 9px;
   }
 
   .home-title {
@@ -965,4 +1002,24 @@
     grid-template-columns: 370px 1fr;
     gap: 72px;
   }
+}
+
+/* ================= SEMBUNYIKAN WIDGET BAWAAN GOOGLE TRANSLATE ================= */
+body {
+  top: 0 !important;
+  position: static !important;
+}
+
+body > .skiptranslate,
+iframe.skiptranslate,
+.goog-te-banner-frame,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+#goog-gt-tt,
+.goog-te-balloon-frame {
+  display: none !important;
+}
+
+font.VIpgJd-yAWNEb-VIpgJd-fmcmS-sn54Q {
+  background-color: transparent !important;
+  box-shadow: none !important;
 }
