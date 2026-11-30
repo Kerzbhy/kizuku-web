@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Routes, Route, Link, useNavigate, useLocation } from "react-router";
 import {
   ChevronDown,
@@ -17,21 +17,60 @@ import Profile from "./pages/Profile";
 import Alur from "./pages/Alur";
 import "./App.css";
 
+const HOME_STATS = [
+  { value: "100", accent: "+", label: "Alumni Ditempatkan" },
+  { value: "87", accent: "%", label: "Tingkat Keberhasilan" },
+  { value: "1", accent: "+", label: "Tahun Pengalaman" },
+  { value: "1", accent: "", label: "Program Tersedia" },
+];
+
 export default function App() {
   const [isDark, setIsDark] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(false);
   const [mobileMenu, setMobileMenu] = useState(false);
+  const [showNavbar, setShowNavbar] = useState(true);
+  const [isScrolled, setIsScrolled] = useState(false);
   const [now, setNow] = useState(new Date());
 
+  const lastScrollY = useRef(0);
   const navigate = useNavigate();
   const location = useLocation();
 
-  // Otomatis tutup dropdown/drawer & scroll ke atas saat pindah halaman
+  // Otomatis tutup dropdown/drawer & reset navbar saat pindah halaman
   useEffect(() => {
     setOpenDropdown(false);
     setMobileMenu(false);
+    setShowNavbar(true);
+    lastScrollY.current = 0;
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [location.pathname]);
+
+  // Deteksi arah scroll: ke bawah sembunyi, ke atas sedikit langsung muncul
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentY = Math.max(0, window.scrollY);
+      setIsScrolled(currentY > 16);
+
+      if (mobileMenu || openDropdown || currentY <= 80) {
+        setShowNavbar(true);
+        lastScrollY.current = currentY;
+        return;
+      }
+
+      const diff = currentY - lastScrollY.current;
+
+      if (diff > 6) {
+        setShowNavbar(false);
+        lastScrollY.current = currentY;
+      } else if (diff < -3) {
+        setShowNavbar(true);
+        lastScrollY.current = currentY;
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [mobileMenu, openDropdown]);
 
   // Kunci scroll body saat side drawer mobile terbuka
   useEffect(() => {
@@ -65,7 +104,11 @@ export default function App() {
   return (
     <div className={isDark ? "page dark" : "page"}>
       {/* ================= NAVBAR ================= */}
-      <header className="navbar">
+      <header
+        className={`navbar ${!showNavbar ? "navbar--hidden" : ""} ${
+          isScrolled ? "navbar--scrolled" : ""
+        }`}
+      >
         <Link to="/" title="Kembali ke Beranda" className="brand-link">
           <img
             src="/images/logo-kizuku.png"
@@ -150,7 +193,6 @@ export default function App() {
         className={`mobile-drawer ${mobileMenu ? "open" : ""}`}
         aria-label="Menu Mobile"
       >
-        {/* Header Drawer: Logo Kizuku (klik untuk ke Beranda) + Tombol Close */}
         <div className="mobile-drawer-header">
           <Link
             to="/"
@@ -174,7 +216,6 @@ export default function App() {
           </button>
         </div>
 
-        {/* Daftar Menu dengan Animasi Masuk Bertahap */}
         <nav className="mobile-drawer-nav">
           <Link
             to="/program"
@@ -227,7 +268,6 @@ export default function App() {
           </Link>
         </nav>
 
-        {/* Footer Drawer: Tombol CTA WhatsApp */}
         <div className="mobile-drawer-footer">
           <a
             href="https://wa.me/6281234567890"
@@ -250,29 +290,95 @@ export default function App() {
         <Route
           path="/"
           element={
-            <main className="collage-wrapper">
-              <div className="collage-grid">
-                <div className="collage-item collage-item--portrait">
-                  <img
-                    src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&q=80"
-                    alt="Pelatihan Kelas Bahasa Jepang"
-                  />
+            <main className="home-wrapper">
+              <section className="home-collage">
+                <div className="collage-grid">
+                  <div className="collage-item collage-item--portrait">
+                    <img
+                      src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&q=80"
+                      alt="Pelatihan Kelas Bahasa Jepang"
+                    />
+                  </div>
+
+                  <div className="collage-item collage-item--portrait">
+                    <img
+                      src="https://images.unsplash.com/photo-1528164344705-47542687000d?w=600&q=80"
+                      alt="Persiapan Karier Jepang"
+                    />
+                  </div>
+
+                  <div className="collage-item collage-item--wide">
+                    <img
+                      src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=900&q=80"
+                      alt="Siswa Kizuku International Academy"
+                    />
+                  </div>
+                </div>
+              </section>
+
+              <section className="home-content">
+                <p className="home-eyebrow">
+                  <span className="home-eyebrow-dot" />
+                  <span>KIZUKU INTERNATIONAL ACADEMY</span>
+                </p>
+
+                <h1 className="home-title">
+                  Wujudkan Karier{" "}
+                  <span className="home-highlight">Impian di Jepang</span>{" "}
+                  Bersama Kami
+                </h1>
+
+                <p className="home-desc">
+                  LPK Kizuku International Academy hadir untuk mempersiapkan kamu
+                  dengan pelatihan bahasa, budaya, dan skill kerja terbaik menuju
+                  Jepang.
+                </p>
+
+                <div className="home-actions">
+                  <Link to="/program" className="home-btn-primary">
+                    <ArrowRight size={15} />
+                    <span>Lihat Program</span>
+                  </Link>
+
+                  <a
+                    href="https://wa.me/6281234567890"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="home-btn-secondary"
+                  >
+                    Konsultasi Gratis
+                  </a>
                 </div>
 
-                <div className="collage-item collage-item--portrait">
-                  <img
-                    src="https://images.unsplash.com/photo-1528164344705-47542687000d?w=600&q=80"
-                    alt="Persiapan Karier Jepang"
-                  />
+                <div className="home-alumni">
+                  <div className="alumni-avatars" aria-hidden="true">
+                    <span className="alumni-circle alumni-circle--r">R</span>
+                    <span className="alumni-circle alumni-circle--a">A</span>
+                    <span className="alumni-circle alumni-circle--s">S</span>
+                  </div>
+
+                  <p className="alumni-text">
+                    <strong>100+ alumni ditempatkan</strong>
+                    <span>di berbagai perusahaan Jepang</span>
+                  </p>
                 </div>
 
-                <div className="collage-item collage-item--wide">
-                  <img
-                    src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=900&q=80"
-                    alt="Siswa Kizuku International Academy"
-                  />
+                <div className="home-stats-grid">
+                  {HOME_STATS.map((item, idx) => (
+                    <div key={idx} className="home-stat-item">
+                      <p className="home-stat-number">
+                        {item.value}
+                        {item.accent && (
+                          <span className="home-stat-accent">
+                            {item.accent}
+                          </span>
+                        )}
+                      </p>
+                      <p className="home-stat-label">{item.label}</p>
+                    </div>
+                  ))}
                 </div>
-              </div>
+              </section>
             </main>
           }
         />
