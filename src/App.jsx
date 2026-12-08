@@ -33,6 +33,118 @@ const LANG_OPTIONS = [
   { code: "jp", label: "JP", title: "日本語" },
 ];
 
+const COLLAGE_SLOTS = [
+  // Slot 1: Kiri Atas
+  [
+    {
+      src: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&q=80",
+      alt: "Pelatihan Kelas Bahasa Jepang",
+    },
+    {
+      src: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=600&q=80",
+      alt: "Pembelajaran di Kizuku Academy",
+    },
+    {
+      src: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=600&q=80",
+      alt: "Diskusi Persiapan Kerja Jepang",
+    },
+  ],
+  // Slot 2: Kanan Atas
+  [
+    {
+      src: "https://images.unsplash.com/photo-1528164344705-47542687000d?w=600&q=80",
+      alt: "Gunung Fuji Jepang",
+    },
+    {
+      src: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=600&q=80",
+      alt: "Suasana Jepang",
+    },
+    {
+      src: "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=600&q=80",
+      alt: "Kota Tokyo Jepang",
+    },
+  ],
+  // Slot 3: Bawah Lebar
+  [
+    {
+      src: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=900&q=80",
+      alt: "Siswa Kizuku International Academy",
+    },
+    {
+      src: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=900&q=80",
+      alt: "Kerja Tim & Budaya Kerja",
+    },
+    {
+      src: "https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=900&q=80",
+      alt: "Orientasi Peserta Kizuku",
+    },
+  ],
+];
+
+function HomeCollage() {
+  const [indices, setIndices] = useState([0, 0, 0]);
+  const hoveredSlotRef = useRef(null);
+
+  useEffect(() => {
+    const intervals = [4200, 5400, 6600];
+    const timers = intervals.map((ms, slotIdx) =>
+      setInterval(() => {
+        if (hoveredSlotRef.current === slotIdx) return;
+        setIndices((prev) => {
+          const next = [...prev];
+          next[slotIdx] = (next[slotIdx] + 1) % COLLAGE_SLOTS[slotIdx].length;
+          return next;
+        });
+      }, ms),
+    );
+
+    return () => timers.forEach(clearInterval);
+  }, []);
+
+  const handleNext = (slotIdx) => {
+    setIndices((prev) => {
+      const next = [...prev];
+      next[slotIdx] = (next[slotIdx] + 1) % COLLAGE_SLOTS[slotIdx].length;
+      return next;
+    });
+  };
+
+  return (
+    <section className="home-collage">
+      <div className="collage-grid">
+        {COLLAGE_SLOTS.map((photos, slotIdx) => {
+          const isWide = slotIdx === 2;
+          return (
+            <div
+              key={slotIdx}
+              onClick={() => handleNext(slotIdx)}
+              onMouseEnter={() => {
+                hoveredSlotRef.current = slotIdx;
+              }}
+              onMouseLeave={() => {
+                hoveredSlotRef.current = null;
+              }}
+              title="Klik untuk ganti foto"
+              className={`collage-item ${
+                isWide ? "collage-item--wide" : "collage-item--portrait"
+              }`}
+            >
+              {photos.map((photo, photoIdx) => (
+                <img
+                  key={photo.src}
+                  src={photo.src}
+                  alt={photo.alt}
+                  className={indices[slotIdx] === photoIdx ? "is-active" : ""}
+                />
+              ))}
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
 export default function App() {
   const [lang, setLang] = useState(
     () => localStorage.getItem("kizuku-lang") || "id",
@@ -67,7 +179,6 @@ export default function App() {
         document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.${host};`;
       }
 
-      // 1. Coba klik tombol "Show Original" milik Google Translate tanpa reload
       let restoreBtn = document.querySelector('[id$=".restore"]');
       if (!restoreBtn) {
         try {
@@ -87,7 +198,6 @@ export default function App() {
         return;
       }
 
-      // 2. Alternatif kembalikan lewat dropdown tersembunyi tanpa reload
       const combo = document.querySelector(".goog-te-combo");
       if (combo) {
         const hasIdOption = Array.from(combo.options).some(
@@ -99,7 +209,6 @@ export default function App() {
       return;
     }
 
-    // Untuk bahasa Inggris (en) & Jepang (ja)
     const googleCode = code === "jp" ? "ja" : code;
     const cookieVal = `/id/${googleCode}`;
     document.cookie = `googtrans=${cookieVal}; path=/;`;
@@ -278,7 +387,6 @@ export default function App() {
             Konsultasi
           </a>
 
-          {/* Pilihan Bahasa ID | EN | JP (tidak ikut diterjemahkan) */}
           <div
             className="lang-switcher notranslate"
             translate="no"
@@ -427,30 +535,7 @@ export default function App() {
           path="/"
           element={
             <main className="home-wrapper">
-              <section className="home-collage">
-                <div className="collage-grid">
-                  <div className="collage-item collage-item--portrait">
-                    <img
-                      src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&q=80"
-                      alt="Pelatihan Kelas Bahasa Jepang"
-                    />
-                  </div>
-
-                  <div className="collage-item collage-item--portrait">
-                    <img
-                      src="https://images.unsplash.com/photo-1528164344705-47542687000d?w=600&q=80"
-                      alt="Persiapan Karier Jepang"
-                    />
-                  </div>
-
-                  <div className="collage-item collage-item--wide">
-                    <img
-                      src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=900&q=80"
-                      alt="Siswa Kizuku International Academy"
-                    />
-                  </div>
-                </div>
-              </section>
+              <HomeCollage />
 
               <section className="home-content">
                 <p className="home-eyebrow notranslate" translate="no">

@@ -424,6 +424,7 @@
   position: relative;
   overflow: hidden;
   background-color: #e5e5e5;
+  cursor: pointer;
   transition: filter 0.35s ease, box-shadow 0.35s ease;
 }
 
@@ -440,6 +441,7 @@
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 2;
   background: linear-gradient(
     115deg,
     transparent 20%,
@@ -477,11 +479,21 @@
 }
 
 .collage-item img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  will-change: transform;
+  will-change: transform, opacity;
+  opacity: 0;
+  z-index: 0;
+  transition: opacity 1.1s ease-in-out;
+}
+
+.collage-item img.is-active {
+  opacity: 1;
+  z-index: 1;
 }
 
 .collage-item:nth-child(1) img {
